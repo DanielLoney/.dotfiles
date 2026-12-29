@@ -9,6 +9,10 @@ Switch to Last-Used Keyboard Layout=none,Meta+Alt+L,Switch to Last-Used Keyboard
 Switch to Next Keyboard Layout=Meta+Alt+K,Meta+Alt+K,Switch to Next Keyboard Layout
 _k_friendly_name=Keyboard Layout Switcher
 
+[com.anthropic.Claude]
+2F2DB5E80665BD100F1B4F8072925C15-Ctrl+Alt+Space=Ctrl+Alt+Space,Ctrl+Alt+Space,Claude shortcut: Ctrl+Alt+Space
+_k_friendly_name=Claude
+
 [khotkeys]
 _k_friendly_name=Custom Shortcuts Service
 {d03619b6-9b3c-48cc-9d9c-a2aadb485550}=none,none,Search
@@ -256,28 +260,28 @@ MoveZoomDown=MoveZoomUp
 MoveZoomLeft=MoveZoomRight
 Switch One Desktop Down=Switch One Desktop Up
 Switch One Desktop to the Right=Switch One Desktop to the Left
+Switch Window Down=Switch Window Up
 Switch Window Right=Switch Window Left
-Switch Window Up=Switch Window Down
 Switch to Next Desktop=Switch to Previous Desktop
-Switch to Next Screen=Switch to Previous Screen
-Switch to Screen Below=Switch to Screen Above
+Switch to Previous Screen=Switch to Next Screen
+Switch to Screen Above=Switch to Screen Below
 Switch to Screen to the Left=Switch to Screen to the Right
 Walk Through Windows (Reverse)=Walk Through Windows
 Walk Through Windows Alternative (Reverse)=Walk Through Windows Alternative
 Walk Through Windows of Current Application (Reverse)=Walk Through Windows of Current Application
 Walk Through Windows of Current Application Alternative=Walk Through Windows of Current Application Alternative (Reverse)
-Window One Desktop Up=Window One Desktop Down
+Window Grow Vertical=Window Shrink Vertical
+Window Lower=Window Raise
+Window One Desktop Down=Window One Desktop Up
 Window One Desktop to the Right=Window One Desktop to the Left
 Window One Screen Down=Window One Screen Up
 Window One Screen to the Left=Window One Screen to the Right
-Window Pack Down=Window Pack Up
 Window Pack Left=Window Pack Right
-Window Raise=Window Lower
+Window Pack Up=Window Pack Down
 Window Shrink Horizontal=Window Grow Horizontal
-Window Shrink Vertical=Window Grow Vertical
+Window to Next Screen=Window to Previous Screen
 Window to Previous Desktop=Window to Next Desktop
-Window to Previous Screen=Window to Next Screen
-view_zoom_out=view_zoom_in
+view_zoom_in=view_zoom_out
 
 [mediacontrol]
 _k_friendly_name=Media Controller

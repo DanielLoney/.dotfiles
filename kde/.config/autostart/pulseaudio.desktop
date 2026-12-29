@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=PulseAudio Sound System
+# Hides /etc/xdg/autostart/pulseaudio.desktop. Xwayland already runs its own
+# copy of this script, and the two block each other for 30 s at login.
+Exec=start-pulseaudio-x11
+Hidden=true

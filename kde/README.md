@@ -3,12 +3,22 @@
 Set up for Plasma 6.8, which dropped the X11 session that Plasma + i3 relied on.
 
 - `.config/kglobalshortcutsrc`: global shortcuts
-- `.config/kwinrc`: 10 virtual desktops, Krohnkite enabled, Slide animation off
+- `.config/kwinrc`: 10 virtual desktops, Krohnkite enabled with Monocle
+  as the starting layout, Slide animation off
 
 These are copies, not symlinks: Plasma rewrites both files. After changing
 settings, refresh them:
 
     cp ~/.config/{kwinrc,kglobalshortcutsrc} ~/.dotfiles/kde/.config/
+
+These are symlinked into place:
+
+- `.local/bin/login-apps`: opens Chrome on desktop 1, and Konsole and Claude on
+  desktop 2 with Claude in front. Started by `.config/autostart/login-apps.desktop`,
+  which holds the full path to the script.
+- `.config/systemd/user/pulseaudio.service.d/no-display.conf` and
+  `.config/autostart/pulseaudio.desktop`: stop PulseAudio and Xwayland waiting
+  for each other, which froze login for 30 seconds.
 
 ## Restore
 
@@ -23,4 +33,12 @@ settings, refresh them:
 
        cp ~/.dotfiles/kde/.config/{kwinrc,kglobalshortcutsrc} ~/.config/
 
-3. Log back in.
+3. Link the rest:
+
+       cd ~/.dotfiles/kde
+       for f in .local/bin/login-apps .config/autostart/{login-apps,pulseaudio}.desktop \
+           .config/systemd/user/pulseaudio.service.d/no-display.conf; do
+           mkdir -p ~/"$(dirname "$f")" && ln -sr "$f" ~/"$f"
+       done
+
+4. Log back in.

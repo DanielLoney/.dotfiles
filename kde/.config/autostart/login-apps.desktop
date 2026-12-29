@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Login apps
+Comment=Open Chrome on desktop 1, Konsole and Claude on desktop 2
+Exec=/home/loney/.local/bin/login-apps
+OnlyShowIn=KDE;

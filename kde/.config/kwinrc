@@ -22,6 +22,9 @@ Active=true
 krohnkiteEnabled=true
 slideEnabled=false
 
+[Script-krohnkite]
+screenDefaultLayout=:monocle
+
 [Tiling][213a9620-187e-58a6-b80b-85d8fb95dfce]
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.5},{"width":0.5}]}
 

@@ -1,0 +1,66 @@
+#!/bin/bash
+# Opens apps at login and puts each one's first window on a set desktop.
+# Later windows are left alone, except Chrome's, so a restored session stays
+# together. "front" is the app shown on top on its desktop. To change any of
+# this, edit the three settings below.
+apps=("google-chrome-stable" "konsole" "claude-desktop")
+places='{"google-chrome": 1, "org.kde.konsole": 2, "com.anthropic.claude": 2}'
+front="com.anthropic.claude"
+
+[ $# -gt 0 ] && apps=("$@")
+
+# Logging out kills Chrome, which it treats as a crash and then won't restore
+# the session by itself. Mark the last exit as normal, only while it's closed.
+prefs=${CHROME_PREFS:-$HOME/.config/google-chrome/Default/Preferences}
+if [ -f "$prefs" ] && ! pgrep -u "$UID" -x chrome >/dev/null; then
+    sed -i 's/"exit_type":"Crashed"/"exit_type":"Normal"/' "$prefs"
+fi
+
+wait=${LOGIN_APPS_WAIT:-45}
+js=$(mktemp --suffix=.js)
+trap 'rm -f "$js"' EXIT
+kwin() { qdbus6 org.kde.KWin "$@"; }
+
+# Bringing a window forward also switches to its desktop, so if that desktop
+# isn't showing yet, wait until its first visit.
+cat > "$js" <<JS
+const places = $places, front = '$front';
+const frontDesktop = workspace.desktops[places[front] - 1];
+let frontWindow = null;
+
+function showFront() {
+    if (frontWindow && !frontWindow.deleted && workspace.currentDesktop === frontDesktop)
+        workspace.activeWindow = frontWindow;
+}
+function after(ms, action) {
+    const timer = new QTimer();
+    timer.singleShot = true;
+    timer.timeout.connect(action);
+    timer.start(ms);
+    return timer;
+}
+function place(w) {
+    const app = String(w.resourceClass).toLowerCase();
+    if (!w.normalWindow || !(app in places)) return;
+    const start = workspace.currentDesktop;
+    w.desktops = [workspace.desktops[places[app] - 1]];
+    workspace.currentDesktop = start;
+    if (app === front) frontWindow = w;
+    if (w.desktops[0] === frontDesktop) showFront();
+    if (app !== 'google-chrome') delete places[app];
+}
+let visit = null;
+function visited() {
+    if (!frontWindow || workspace.currentDesktop !== frontDesktop) return;
+    workspace.currentDesktopChanged.disconnect(visited);
+    visit = after(50, showFront);
+}
+workspace.windowAdded.connect(place);
+workspace.currentDesktopChanged.connect(visited);
+const stop = after($wait * 1000, () => workspace.windowAdded.disconnect(place));
+JS
+
+id=$(kwin /Scripting org.kde.kwin.Scripting.loadScript "$js" "login-apps-$$")
+kwin "/Scripting/Script$id" org.kde.kwin.Script.run
+for app in "${apps[@]}"; do setsid -f "$app" >/dev/null 2>&1; done
+sleep "$wait"

@@ -1,17 +1,11 @@
 # Dotfiles
 
-`~/.dotfiles` has one folder per program, laid out for Stow. Commit to `main`.
-Push only when the user asks.
+`~/.dotfiles` is a **public** repo: no secrets or private details. Commit to
+`main`; push only when asked.
 
-| Folder | How it is linked |
-|---|---|
-| `i3`, `nvim`, `tmux`, `zsh` | Symlinked into place |
-| `claude` | `~/.claude/CLAUDE.md` and `~/.claude/laptop` are symlinks |
-| `kde` | **Copies**, because Plasma rewrites the files |
+- Configs are symlinked into place, except `kde/`, which holds copies because
+  Plasma rewrites its files. See `kde/README.md`.
+- From `~/.claude`, link only these notes. The rest holds credentials.
 
-- Refresh the KDE copies after changing shortcuts or KWin settings:
-  `cp ~/.config/{kwinrc,kglobalshortcutsrc} ~/.dotfiles/kde/.config/`
-- `kde/README.md` has the restore steps.
-- Never link or commit the rest of `~/.claude`: it holds credentials and history.
-- The repo is public, so review `git diff` for private details before committing.
-- Commit only files that belong to the task; leave the user's other edits alone.
+These notes: record only lasting facts that aren't easy to look up. Details go
+in a topic file, listed in `CLAUDE.md` by plain path (`@` imports always load).

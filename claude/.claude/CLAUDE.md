@@ -2,8 +2,8 @@
 
 Manjaro with Plasma on Wayland. Dotfiles are in `~/.dotfiles`.
 
-- `sudo` needs the user's password, so give root commands to the user to run.
-  If it fails in the app's Terminal panel, use Konsole.
+- `sudo` works in the Claude app's Terminal panel, where the user types the
+  password. It can't prompt in Claude's own shell, so run root commands there.
 
 Read the matching file before working on a topic:
 

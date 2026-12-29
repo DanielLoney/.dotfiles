@@ -1,0 +1,35 @@
+#!/bin/bash
+# At login, asks to install updates if any are waiting. After an install it
+# stays quiet for a week; after "Later" (or a closed prompt) until tomorrow.
+state=${XDG_STATE_HOME:-$HOME/.local/state}/update-prompt-next
+quiet_for() { mkdir -p "${state%/*}"; date -d "00:00 $1 days" +%s > "$state"; }
+
+if [ "$1" = --install ]; then
+    if pamac upgrade; then
+        quiet_for 7
+        echo; echo "Done. Reboot if the kernel, graphics drivers or Plasma were updated."
+    else
+        echo; echo "The update didn't finish. You'll be asked again tomorrow."
+    fi
+    read -rp "Press Enter to close. "
+    exit
+fi
+
+next=$(cat "$state" 2>/dev/null)
+[ "$(date +%s)" -ge "${next:-0}" ] || exit 0
+
+# Let login finish, so login-apps doesn't move the Konsole window.
+sleep "${UPDATE_PROMPT_DELAY:-60}"
+nm-online -q -t 60 || exit 0
+
+# Exit code 100 means updates are available.
+updates=$(timeout 300 pamac checkupdates -q 2>/dev/null)
+[ $? -eq 100 ] || exit 0
+count=$(grep -c . <<< "$updates")
+
+quiet_for 1
+choice=$(notify-send -u critical -a "System updates" -i system-software-update \
+    -A install=Install -A later=Later \
+    "Updates ready: $count" "Install now? Allow about 15 minutes and plug in.")
+[ "$choice" = install ] && exec konsole -e "$0" --install
+exit 0

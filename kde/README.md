@@ -16,6 +16,9 @@ These are symlinked into place:
 - `.local/bin/login-apps`: opens Chrome on desktop 1, and Konsole and Claude on
   desktop 2 with Claude in front. Started by `.config/autostart/login-apps.desktop`,
   which holds the full path to the script.
+- `.local/bin/update-prompt`: at login, asks to install updates if any are
+  waiting; at most weekly after an install, daily after "Later". Started by
+  `.config/autostart/update-prompt.desktop`, which also holds a full path.
 - `.config/systemd/user/pulseaudio.service.d/no-display.conf` and
   `.config/autostart/pulseaudio.desktop`: stop PulseAudio and Xwayland waiting
   for each other, which froze login for 30 seconds.
@@ -36,7 +39,8 @@ These are symlinked into place:
 3. Link the rest:
 
        cd ~/.dotfiles/kde
-       for f in .local/bin/login-apps .config/autostart/{login-apps,pulseaudio}.desktop \
+       for f in .local/bin/{login-apps,update-prompt} \
+           .config/autostart/{login-apps,update-prompt,pulseaudio}.desktop \
            .config/systemd/user/pulseaudio.service.d/no-display.conf; do
            mkdir -p ~/"$(dirname "$f")" && ln -sr "$f" ~/"$f"
        done

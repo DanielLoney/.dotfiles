@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Update prompt
+Comment=Ask to install updates, at most once a week
+Exec=/home/loney/.local/bin/update-prompt
+OnlyShowIn=KDE;

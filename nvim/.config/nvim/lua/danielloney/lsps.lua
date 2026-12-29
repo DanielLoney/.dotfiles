@@ -91,11 +91,13 @@ vim.lsp.enable('luals')
 -- }
 
 -- elixir
-vim.lsp.config('elixirls', {
-    -- Unix
-    cmd = { "/home/loney/.local/share/nvim/mason/bin/elixir-ls" };
-})
-lsp.elixirls.setup{}
+-- vim.lsp.config('elixirls', {
+--     -- Unix
+--     cmd = { "/home/loney/.local/share/nvim/mason/bin/elixir-ls" };
+-- })
+lsp.elixirls.setup{
+    cmd = { "elixir-ls" }
+}
 
 -- Python
 lsp.jedi_language_server.setup{}
